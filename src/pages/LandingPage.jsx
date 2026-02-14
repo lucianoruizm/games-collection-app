@@ -17,7 +17,8 @@ export const LandingPage = () => {
         fetchedNewGames,
         fetchedSearch, 
         searchTerm, 
-        setSearchTerm, 
+        setSearchTerm,
+        nameResult,
         getQueryGame, 
         queryGame,
     } = useContext(GameContext);
@@ -44,13 +45,16 @@ export const LandingPage = () => {
                   <Spinner />
                 )
               ) : queryGame.length ? (
-                  <div className={styles.listContainer}>
-                        <div className={styles.gamesGrid}>
-                          { queryGame?.map((queryGame) => (
-                            <GameCard key={queryGame.id} games={queryGame} />
-                          ))}
-                        </div>
-                  </div>
+                  <>
+                    <div className={styles.listContainer}>
+                    <h1>Search Results For: {nameResult}</h1>
+                          <div className={styles.gamesGrid}>
+                            { queryGame?.map((queryGame) => (
+                              <GameCard key={queryGame.id} games={queryGame} />
+                            ))}
+                          </div>
+                    </div>
+                  </>
                 ) : (
                   <Spinner />
                 )

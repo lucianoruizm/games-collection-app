@@ -16,9 +16,7 @@ export function Navbar() {
             <div className={styles.headerNavigation}>
               <nav className={styles.desktopNavbar}>
                     <ul className={styles.desktopNavbarItems}>
-                        <li>Categoría 1</li>
-                        <li>Categoría 2</li>
-                        <li>Categoría 3</li>
+                        <li>Listar generos y plataformas</li>
                     </ul>
               </nav>
               <HiMenu className={styles.hiMenu} onClick={handleClick} />
@@ -30,9 +28,7 @@ export function Navbar() {
           <div className={`${navbarOpen ? styles.showMenu : styles.hideMenu}`}>
               <nav className={styles.modalNavbar}>
                 <ul className={styles.modalNavbarItems}>
-                    <li>Categoría 1</li>
-                    <li>Categoría 2</li>
-                    <li>Categoría 3</li>
+                    <li>Listar generos y plataformas</li>
                 </ul>
               </nav>
           </div>

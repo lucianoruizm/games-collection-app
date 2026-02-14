@@ -10,17 +10,6 @@ export function GameDetails() {
     const [gameScreenshots, setGameScreenshots] = useState([]);
     const [isLoading, setIsLoading] = useState(true);
 
-    // useEffect(() => getGameDetails(gameId), [gameId]);
-
-    // const getGameDetails = (game_id) => {
-    //      fetch(gameDetailsGet(game_id))
-    //       .then(res => res.json())
-    //       .then(data => {
-    //         setGameDetails(data)
-    //       })
-    //       .catch(error => console.log(error));
-    // }
-
     const getGameDetails = useCallback(async () => {
       try {
         const response = await fetch(gameDetailsGet(gameId));
@@ -50,9 +39,6 @@ export function GameDetails() {
     useEffect(() => {
       getGameScreenshots();
     }, [getGameScreenshots]);
-
-    console.log(gameDetails);
-    console.log(gameScreenshots);
 
     return (
         <div>

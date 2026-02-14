@@ -14,6 +14,7 @@ const GameContextProvider = ({children}) => {
     const [fetchedNewGames, setFetchedNewGames] = useState(false)
 
     const [searchTerm, setSearchTerm] = useState("")
+    const [nameResult, setNameResult] = useState("")
     const [queryGame, setQueryGame] = useState([])
     const [fetchedSearch, setFetchedSearch] = useState(false);
     
@@ -54,6 +55,7 @@ const GameContextProvider = ({children}) => {
     }
 
     const getQueryGame = async (slug) => { 
+      setNameResult(searchTerm);
       setQueryGame([])
       let response = await fetch(searchGamesGet(slug));
       let data = await response.json()
@@ -66,7 +68,7 @@ const GameContextProvider = ({children}) => {
   }
 
     return (
-      <GameContext.Provider value={{popularGames, upcomingGames, newGames, fetchedPopularGames, fetchedUpcomingGames, fetchedNewGames, fetchedSearch, searchTerm, setSearchTerm, getQueryGame, queryGame}}>
+      <GameContext.Provider value={{popularGames, upcomingGames, newGames, fetchedPopularGames, fetchedUpcomingGames, fetchedNewGames, fetchedSearch, searchTerm, setSearchTerm, nameResult, getQueryGame, queryGame}}>
         <Outlet />
       </GameContext.Provider>
     )
