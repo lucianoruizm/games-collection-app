@@ -1,30 +1,19 @@
 import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
-import {
-  BrowserRouter as Router,
-  Routes,
-  Route,
-} from 'react-router-dom';
-import { LandingPage } from './pages/LandingPage';
-import { GameDetails } from './pages/GameDetails';
-import GameContextProvider from './contexts/GameContextProvider';
-import PlatformContextProvider from './contexts/PlatformContextProvider';
+import { useRoutes } from 'react-router-dom';
+import routes from './routes';
+import AppProviders from './AppProvider';
 
 function App() {
 
+  const content = useRoutes(routes)
+
   return (
-    <Router>
+    <AppProviders>
       <Navbar />
-      <Routes>
-        <Route element={<PlatformContextProvider />}>
-          <Route element={<GameContextProvider />}>
-            <Route path='/' element={<LandingPage />} />
-          </Route>
-        </Route>
-        <Route path='/games/details/:gameId' element={<GameDetails />} />
-      </Routes>
+      {content}
       <Footer />
-    </Router>
+    </AppProviders>
   );
 }
 

@@ -1,5 +1,4 @@
 import { createContext, useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
 import { newGamesGet, popularGamesGet, searchGamesGet, upcomingGamesGet } from '../utils/httpClient';
 
 export const GameContext = createContext();
@@ -69,7 +68,7 @@ const GameContextProvider = ({children}) => {
 
     return (
       <GameContext.Provider value={{popularGames, upcomingGames, newGames, fetchedPopularGames, fetchedUpcomingGames, fetchedNewGames, fetchedSearch, searchTerm, setSearchTerm, nameResult, getQueryGame, queryGame}}>
-        <Outlet />
+        {children}
       </GameContext.Provider>
     )
 }

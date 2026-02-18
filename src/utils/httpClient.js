@@ -36,6 +36,9 @@ const newGames = `games?key=${apiKey}&dates=${lastYear},${currentDate}&ordering=
 // Platforms
 const platforms = `platforms?key=${apiKey}&ordering=-rating&page_size=12`;
 
+// Genres
+const genres = `genres?key=${apiKey}&ordering=-rating&page_size=12`;
+
 export const popularGamesGet = () => `${ url_api }${ popularGames }`;
 export const upcomingGamesGet = () => `${ url_api }${ upcomingGames }`;
 export const newGamesGet = () => `${ url_api }${ newGames }`;
@@ -46,3 +49,4 @@ export const gameScreenshotsGet = (game_id) => `${ url_api }games/${ game_id }/s
 export const searchGamesGet = (game) => `${ url_api }games?key=${ apiKey }&search=${game}&page_size=21`;
 
 export const platformsGet = () => `${ url_api }${ platforms }`;
+export const genresGet = () => `${ url_api }${ genres }`;

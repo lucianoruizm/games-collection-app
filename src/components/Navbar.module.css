@@ -12,13 +12,7 @@ header {
 }
 
 li {
-    list-style: none;
-    cursor: pointer;
     color: var(--color6);
-}
-
-li:hover {
-    color: var(--color5);
 }
 
 .hiMenu {
@@ -57,6 +51,25 @@ li:hover {
     background-color: var(--color1);
     position: fixed;
     width: 100%;
+}
+
+.categoryTitle {
+    font-weight: 800;
+    text-transform: uppercase;
+    font-size: 0.85rem;
+    color: #888; /* Un color grisáceo para que parezca una etiqueta de sistema */
+    letter-spacing: 1px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    list-style: none;
+}
+
+.filterList {
+    cursor: pointer;
+}
+
+.filterList:hover {
+    color: var(--color5);
 }
 
 @media (min-width: 500px) {

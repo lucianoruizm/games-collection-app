@@ -7,58 +7,55 @@ import styles from '../components/GamesGrid.module.css';
 import { Spinner } from '../components/Spinner';
 
 export const LandingPage = () => {
+  const {
+    popularGames,
+    upcomingGames,
+    newGames,
+    fetchedPopularGames,
+    fetchedUpcomingGames,
+    fetchedNewGames,
+    fetchedSearch,
+    searchTerm,
+    setSearchTerm,
+    nameResult,
+    getQueryGame,
+    queryGame,
+  } = useContext(GameContext);
 
-    const {
-        popularGames,
-        upcomingGames,
-        newGames,
-        fetchedPopularGames,
-        fetchedUpcomingGames,
-        fetchedNewGames,
-        fetchedSearch, 
-        searchTerm, 
-        setSearchTerm,
-        nameResult,
-        getQueryGame, 
-        queryGame,
-    } = useContext(GameContext);
-
-    
-
-    return (
-        <main>
-            <Search 
-              searchTerm={searchTerm}
-              setSearchTerm={setSearchTerm}
-              getQueryGame={getQueryGame}
-            />
-            {!fetchedSearch ? (
-              fetchedPopularGames &&
-              fetchedUpcomingGames &&
-              fetchedNewGames ? (
-                  <GamesGrid 
-                    popularGames={popularGames}
-                    upcomingGames={upcomingGames}
-                    newGames={newGames}
-                  />
-              ) : (  
-                  <Spinner />
-                )
-              ) : queryGame.length ? (
-                  <>
-                    <div className={styles.listContainer}>
-                    <h1>Search Results For: {nameResult}</h1>
-                          <div className={styles.gamesGrid}>
-                            { queryGame?.map((queryGame) => (
-                              <GameCard key={queryGame.id} games={queryGame} />
-                            ))}
-                          </div>
-                    </div>
-                  </>
-                ) : (
-                  <Spinner />
-                )
-            }  
-        </main>
-    )
+  return (
+    <main>
+      <Search
+        searchTerm={searchTerm}
+        setSearchTerm={setSearchTerm}
+        getQueryGame={getQueryGame}
+      />
+      {!fetchedSearch ? (
+        fetchedPopularGames &&
+          fetchedUpcomingGames &&
+          fetchedNewGames ? (
+          <GamesGrid
+            popularGames={popularGames}
+            upcomingGames={upcomingGames}
+            newGames={newGames}
+          />
+        ) : (
+          <Spinner />
+        )
+      ) : queryGame.length ? (
+        <>
+          <div className={styles.listContainer}>
+            <h1>Search Results For: {nameResult}</h1>
+            <div className={styles.gamesGrid}>
+              {queryGame?.map((queryGame) => (
+                <GameCard key={queryGame.id} games={queryGame} />
+              ))}
+            </div>
+          </div>
+        </>
+      ) : (
+        <Spinner />
+      )
+      }
+    </main>
+  )
 }
