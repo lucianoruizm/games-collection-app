@@ -1,5 +1,5 @@
 import { createContext, useEffect, useState } from 'react';
-import { newGamesGet, popularGamesGet, searchGamesGet, upcomingGamesGet } from '../utils/httpClient';
+import { gamesByFilterGet, newGamesGet, popularGamesGet, searchGamesGet, upcomingGamesGet } from '../utils/httpClient';
 
 export const GameContext = createContext();
 
@@ -16,6 +16,10 @@ const GameContextProvider = ({children}) => {
     const [nameResult, setNameResult] = useState("")
     const [queryGame, setQueryGame] = useState([])
     const [fetchedSearch, setFetchedSearch] = useState(false);
+
+    const [selectedFilter, setSelectedFilter] = useState(null)
+    const [filteredGames, setFilteredGames] = useState([])
+    const [fetchedFilter, setFetchedFilter] = useState(false)
     
     useEffect(() => { 
         const getPopularGames = async () => {
@@ -56,6 +60,9 @@ const GameContextProvider = ({children}) => {
     const getQueryGame = async (slug) => { 
       setNameResult(searchTerm);
       setQueryGame([])
+      setSelectedFilter(null)
+      setFilteredGames([])
+      setFetchedFilter(false)
       let response = await fetch(searchGamesGet(slug));
       let data = await response.json()
       setFetchedPopularGames(false)
@@ -66,8 +73,36 @@ const GameContextProvider = ({children}) => {
       setSearchTerm("")
   }
 
+    const applyFilter = async (type, item) => {
+      setSelectedFilter({ type, id: item.id, name: item.name })
+      setFilteredGames([])
+      setFetchedFilter(false)
+      setFetchedSearch(false)
+      try {
+        const response = await fetch(gamesByFilterGet(type, item.id))
+        const data = await response.json()
+        setFilteredGames(data.results || [])
+      } catch (error) {
+        console.log(error)
+        setFilteredGames([])
+      } finally {
+        setFetchedFilter(true)
+      }
+    }
+
+    const clearFilter = () => {
+      setSelectedFilter(null)
+      setFilteredGames([])
+      setFetchedFilter(false)
+      setFetchedPopularGames(true)
+      setFetchedUpcomingGames(true)
+      setFetchedNewGames(true)
+      setFetchedSearch(false)
+      setQueryGame([])
+    }
+
     return (
-      <GameContext.Provider value={{popularGames, upcomingGames, newGames, fetchedPopularGames, fetchedUpcomingGames, fetchedNewGames, fetchedSearch, searchTerm, setSearchTerm, nameResult, getQueryGame, queryGame}}>
+      <GameContext.Provider value={{popularGames, upcomingGames, newGames, fetchedPopularGames, fetchedUpcomingGames, fetchedNewGames, fetchedSearch, searchTerm, setSearchTerm, nameResult, getQueryGame, queryGame, selectedFilter, filteredGames, fetchedFilter, applyFilter, clearFilter}}>
         {children}
       </GameContext.Provider>
     )

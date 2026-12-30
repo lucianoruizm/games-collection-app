@@ -28,13 +28,6 @@ const FiltersContextProvider = ({children}) => {
         getGenres()
     }, []);
 
-    useEffect(() => {
-        if (platforms && genres) {
-            console.log(platforms)
-            console.log(genres)
-        }
-    }, [platforms, genres])
-
     return (
       <FiltersContext.Provider value={{platforms, fetchedPlatforms, genres, fetchedGenres}}>
         {children}

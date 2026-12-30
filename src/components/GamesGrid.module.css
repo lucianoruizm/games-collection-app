@@ -18,6 +18,12 @@ h1 {
     justify-content: center;
 }
 
+.emptyMessage {
+    color: var(--color6);
+    font-size: 1.2rem;
+    margin: 40px 0;
+}
+
 @media (max-width: 560px) {
     .gamesGrid {
         grid-template-columns: 100%;

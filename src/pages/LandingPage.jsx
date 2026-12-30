@@ -20,6 +20,9 @@ export const LandingPage = () => {
     nameResult,
     getQueryGame,
     queryGame,
+    selectedFilter,
+    filteredGames,
+    fetchedFilter,
   } = useContext(GameContext);
 
   return (
@@ -29,7 +32,24 @@ export const LandingPage = () => {
         setSearchTerm={setSearchTerm}
         getQueryGame={getQueryGame}
       />
-      {!fetchedSearch ? (
+      {selectedFilter ? (
+        <div className={styles.listContainer}>
+          <h1>
+            {selectedFilter.type === 'genre' ? 'Genre' : 'Platform'}: {selectedFilter.name}
+          </h1>
+          {!fetchedFilter ? (
+            <Spinner />
+          ) : filteredGames.length ? (
+            <div className={styles.gamesGrid}>
+              {filteredGames.map((game) => (
+                <GameCard key={game.id} games={game} />
+              ))}
+            </div>
+          ) : (
+            <p className={styles.emptyMessage}>No games found for this filter.</p>
+          )}
+        </div>
+      ) : !fetchedSearch ? (
         fetchedPopularGames &&
           fetchedUpcomingGames &&
           fetchedNewGames ? (

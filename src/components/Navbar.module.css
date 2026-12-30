@@ -65,11 +65,33 @@ li {
 }
 
 .filterList {
-    cursor: pointer;
+    list-style: none;
 }
 
-.filterList:hover {
+.filterButton {
+    background: none;
+    border: none;
+    padding: 0;
+    font: inherit;
+    color: var(--color6);
+    cursor: pointer;
+    text-align: left;
+}
+
+.filterButton:hover {
     color: var(--color5);
+}
+
+.activeFilter {
+    color: var(--color5);
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.clearFilter {
+    color: var(--color5);
+    font-size: 0.85rem;
+    margin-bottom: 10px;
 }
 
 @media (min-width: 500px) {

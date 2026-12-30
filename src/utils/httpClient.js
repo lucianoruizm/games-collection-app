@@ -50,3 +50,8 @@ export const searchGamesGet = (game) => `${ url_api }games?key=${ apiKey }&searc
 
 export const platformsGet = () => `${ url_api }${ platforms }`;
 export const genresGet = () => `${ url_api }${ genres }`;
+
+export const gamesByFilterGet = (type, id) => {
+  const param = type === 'platform' ? 'platforms' : 'genres';
+  return `${ url_api }games?key=${ apiKey }&${ param }=${ id }&ordering=-rating&page_size=21`;
+};
